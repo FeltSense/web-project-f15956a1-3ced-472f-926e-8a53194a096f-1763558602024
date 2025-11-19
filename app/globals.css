@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-gold: #d4af37;
+    --color-rose-gold: #b76e79;
+    --color-champagne: #f7e7ce;
+  }
+  
+  body {
+    @apply scroll-smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair);
+  }
+}
+
+@layer components {
+  .fashion-gradient {
+    @apply bg-gradient-to-br from-gray-50 via-neutral-100 to-stone-100;
+  }
+  
+  .luxury-gradient {
+    @apply bg-gradient-to-r from-gray-900 via-gray-800 to-black;
+  }
+  
+  .gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #f8e6a0 50%, #d4af37 100%);
+  }
+  
+  .fashion-card {
+    @apply bg-white rounded-none shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group;
+  }
+  
+  .fashion-button {
+    @apply bg-gray-900 hover:bg-gray-800 text-white px-8 py-3 rounded-none text-sm font-medium tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5;
+  }
+  
+  .fashion-button-outline {
+    @apply bg-transparent border-2 border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white px-8 py-3 rounded-none text-sm font-medium tracking-widest uppercase transition-all duration-300;
+  }
+  
+  .fashion-section {
+    @apply py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .fashion-heading {
+    @apply text-5xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight;
+    font-family: var(--font-playfair);
+  }
+  
+  .fashion-subheading {
+    @apply text-3xl md:text-4xl font-semibold text-gray-800 mb-4 tracking-tight;
+    font-family: var(--font-playfair);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-in forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 3s linear infinite;
+  }
+  
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2;
+  }
+  
+  .hover-grow {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  .fashion-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500;
+  }
+  
+  .parallax-slow {
+    transform: translateZ(-1px) scale(2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Elegant scrollbar for fashion aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-gray-900 text-white;
+}
+
+/* Image overlay effects */
+.image-overlay-dark {
+  @apply relative overflow-hidden;
+}
+
+.image-overlay-dark::after {
+  content: '';
+  @apply absolute inset-0 bg-black/20 transition-opacity duration-300;
+}
+
+.image-overlay-dark:hover::after {
+  @apply opacity-0;
+}
+
+/* Luxury divider */
+.luxury-divider {
+  @apply relative h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent my-12;
+}
+
+.luxury-divider::before {
+  content: '◆';
+  @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-gray-400 text-xs;
+}
+
+/* Typography refinements */
+.drop-cap::first-letter {
+  @apply float-left text-7xl font-bold leading-none pr-2 text-gray-900;
+  font-family: var(--font-playfair);
+}
+
+/* Fashion collection grid */
+.fashion-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+}
+
+.fashion-grid-large {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-12;
+}
+
+/* Premium badge */
+.premium-badge {
+  @apply inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase;
+  background: linear-gradient(135deg, #d4af37 0%, #f8e6a0 100%);
+  @apply text-gray-900 shadow-md;
+}
+
+/* Elegant line separator */
+.elegant-line {
+  @apply w-24 h-0.5 bg-gradient-to-r from-transparent via-gray-900 to-transparent mx-auto my-8;
+}
